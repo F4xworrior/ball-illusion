@@ -6,16 +6,49 @@
 <title>Glass Ball Illusion</title>
 <meta name="claude:search" content="A circle illusion game where a stick rotates clockwise from the center and colored balls bounce inside. The stick sweeps balls into two gears on the left that add two new balls on each touch until the circle is full and the level completes. Glass marble look with clink sounds, also a ball multiplier simulator.">
 <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <h1>Glass Ball Illusion</h1>
 <div id="info" aria-live="polite"></div>
-<canvas id="c" width="600" height="600" aria-label="Game circle"></canvas>
-<div class="controls">
-<label>Speed <input id="speed" type="range" min="0.5" max="4" step="0.1" value="1.6"></label>
-<button id="sound" aria-pressed="false">Sound On</button><button id="pause">Pause</button><button id="restart">Restart</button><button id="next" hidden>Next Level</button>
+
+<div class="canvas-wrap">
+  <canvas id="c" width="600" height="600" aria-label="Game circle"></canvas>
+  
+  <!-- Start Overlay: Game tab tak nahi chalega jab tak user Start na kare -->
+  <div id="start-overlay">
+    <button id="start-btn">▶ Start Game</button>
+  </div>
 </div>
-<script src="script.js"></script>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.5" max="4" step="0.1" value="1.6"></label>
+  <button id="sound" aria-pressed="false">Sound On</button>
+  <button id="pause">Pause</button>
+  <button id="restart">Restart</button>
+  <button id="next" hidden>Next Level</button>
+</div>
+
+<!-- Start/Stop logic aur script.js ke sath integrate karne ke liye -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const startOverlay = document.getElementById('start-overlay');
+    const startBtn = document.getElementById('start-btn');
+    
+    // Start button click par overlay hatao aur game start signal do
+    startBtn.addEventListener('click', () => {
+      startOverlay.style.display = 'none';
+      
+      // Custom event jo script.js sun sakta hai
+      window.dispatchEvent(new CustomEvent('game-start'));
+      
+      // Agar script.js mein koi global start function hai to call karo
+      if (typeof window.startGame === 'function') {
+        window.startGame();
+      }
+    });
+  });
+</script>
+<script src="script.js" defer></script>
 </body>
 </html>
